@@ -7,7 +7,7 @@
 <meta name="description" content="SUMUADI anti-dullness skincare. 한국어 / English / 中文 / 日本語">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#04382f">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -69,10 +69,10 @@
   </div>
 </section>
 
-<!-- 슬라이드 화면 -->
-<section id="viewer" class="viewer" hidden>
+<!-- 제품 선택 화면 -->
+<section id="menu" class="viewer" hidden>
   <header class="bar top-bar">
-    <a class="top-logo" href="#" id="logoBtn" aria-label="SUMUADI">
+    <a class="top-logo" href="#" aria-label="SUMUADI">
       <img class="logo-img" src="images/logo.png" alt="SUMUADI" width="800" height="155">
       <span class="logo-text">SUMUADI</span>
     </a>
@@ -83,6 +83,49 @@
       <button type="button" data-lang="ja" lang="ja">日本語</button>
     </nav>
   </header>
+  <main class="pick">
+    <h2 id="pickTitle"></h2>
+    <a class="pick-btn" href="#" data-product="toner">
+      <img src="images/toner.png" alt="" width="184" height="480">
+      <b class="pick-name"></b>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="pick-btn" href="#" data-product="serum">
+      <img src="images/serum.png" alt="" width="149" height="480">
+      <b class="pick-name"></b>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="pick-btn" href="#" data-product="cream">
+      <img src="images/cream.png" alt="" width="190" height="480">
+      <b class="pick-name"></b>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </main>
+</section>
+
+<!-- 슬라이드 화면 -->
+<section id="viewer" class="viewer" hidden>
+  <header class="bar top-bar">
+    <a class="top-logo" href="#" aria-label="SUMUADI">
+      <img class="logo-img" src="images/logo.png" alt="SUMUADI" width="800" height="155">
+      <span class="logo-text">SUMUADI</span>
+    </a>
+    <nav class="lang-nav" aria-label="Language">
+      <button type="button" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+    </nav>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Product">
+    <button type="button" class="tab-back" id="backBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="tab" data-product="toner"></button>
+    <button type="button" class="tab" data-product="serum"></button>
+    <button type="button" class="tab" data-product="cream"></button>
+  </nav>
 
   <main class="track" id="track" tabindex="0" aria-roledescription="carousel"></main>
 
@@ -97,6 +140,6 @@
   </footer>
 </section>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

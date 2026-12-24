@@ -3,25 +3,26 @@
    ============================================================ */
 const CONFIG = {
   hero: 'images/hero.jpg', // 모델 컷 (비우면 그라데이션 배경)
-  slides: {            // 언어별 슬라이드 장수. 0이면 임시 문구를 표시
-    ko: 0,
-    en: 0,
-    zh: 0,
-    ja: 0
+  slides: {            // 언어·제품별 슬라이드 장수. 0이면 임시 문구를 표시
+    ko: { toner: 0, serum: 0, cream: 0 },
+    en: { toner: 0, serum: 0, cream: 0 },
+    zh: { toner: 0, serum: 0, cream: 0 },
+    ja: { toner: 0, serum: 0, cream: 0 }
   },
   version: ''          // 이미지를 교체했는데 예전 것이 보이면 '2', '3'... 으로 올린다
 };
-// 장수가 5면 images/ko-1.jpg ~ images/ko-5.jpg를 순서대로 표시
+// 예: ko의 toner가 3이면 images/ko-toner-1.jpg ~ images/ko-toner-3.jpg를 순서대로 표시
 
 /* ============================================================
    언어 정보
    ============================================================ */
 const LANGS = {
-  ko: { htmlLang: 'ko' },
-  en: { htmlLang: 'en' },
-  zh: { htmlLang: 'zh-CN' },
-  ja: { htmlLang: 'ja' }
+  ko: { htmlLang: 'ko', pick: '제품을 선택하세요', toner: '토너', serum: '세럼', cream: '크림' },
+  en: { htmlLang: 'en', pick: 'Choose a product', toner: 'Toner', serum: 'Serum', cream: 'Cream' },
+  zh: { htmlLang: 'zh-CN', pick: '请选择产品', toner: '爽肤水', serum: '精华', cream: '面霜' },
+  ja: { htmlLang: 'ja', pick: '製品を選んでください', toner: 'トナー', serum: 'セラム', cream: 'クリーム' }
 };
+const PRODUCTS = ['toner', 'serum', 'cream'];
 
 /* ============================================================
    임시 문구 (번역 슬라이드 이미지가 오기 전까지 표시)
@@ -104,6 +105,7 @@ const TEXT = {
    ============================================================ */
 const $ = (id) => document.getElementById(id);
 const home = $('home');
+const menu = $('menu');
 const viewer = $('viewer');
 const track = $('track');
 const counter = $('counter');
@@ -111,9 +113,9 @@ const prevBtn = $('prevBtn');
 const nextBtn = $('nextBtn');
 
 let currentLang = null;
+let currentProduct = null;
 let currentIndex = 0;   // 언어를 바꿔도 유지되는 장 번호 (0부터)
 let slideCount = 0;
-let cameFromHome = false; // 이 페이지 안에서 첫 화면 → 슬라이드로 들어왔는지
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -156,8 +158,8 @@ function cardHTML(s, i, total) {
   return h;
 }
 
-function buildSlides(lang) {
-  const n = CONFIG.slides[lang] || 0;
+function buildSlides(lang, product) {
+  const n = CONFIG.slides[lang][product] || 0;
   track.innerHTML = '';
   const frag = document.createDocumentFragment();
 
@@ -174,13 +176,13 @@ function buildSlides(lang) {
       img.height = 1350;
       img.decoding = 'async';
       if (i > 2) img.loading = 'lazy';
-      img.src = withVersion('images/' + lang + '-' + i + '.jpg');
+      img.src = withVersion('images/' + lang + '-' + product + '-' + i + '.jpg');
       slide.appendChild(img);
       frag.appendChild(slide);
     }
     slideCount = n;
   } else {
-    const list = TEXT[lang];
+    const list = TEXT[lang].filter((t) => t.cls === product || t.cls === 'all');
     list.forEach((s, i) => {
       const slide = document.createElement('div');
       slide.className = 'slide';
@@ -259,65 +261,118 @@ track.addEventListener('keydown', (e) => {
 
 /* 화면 회전·창 크기 변경 시 보던 장 유지 */
 window.addEventListener('resize', () => {
-  if (currentLang) goTo(currentIndex, false);
+  if (currentProduct) goTo(currentIndex, false);
 });
 
-/* 첫 화면 국기 버튼 */
-document.querySelectorAll('.flag-btn').forEach((a) => {
-  a.addEventListener('click', () => { cameFromHome = true; currentIndex = 0; });
-});
-
-/* 상단 언어 전환 — 기록을 쌓지 않아서 뒤로 가기는 바로 첫 화면 */
-document.querySelectorAll('.lang-nav button').forEach((b) => {
-  b.addEventListener('click', () => {
-    const lang = b.dataset.lang;
-    if (lang === currentLang) return;
-    location.replace('#' + lang);
-  });
-});
-
-/* 로고 → 첫 화면 */
-$('logoBtn').addEventListener('click', (e) => {
-  e.preventDefault();
-  if (cameFromHome) {
-    history.back();               // 첫 화면 기록으로 돌아감 (hashchange 발생)
-  } else {
-    history.replaceState(null, '', location.pathname + location.search);
-    render();
-  }
-});
-
-function showHome() {
-  currentLang = null;
-  cameFromHome = false;
-  viewer.hidden = true;
-  home.hidden = false;
-  document.documentElement.lang = 'ko';
+/* ============================================================
+   화면 이동
+   주소: (없음) 첫 화면 / #ko 제품 선택 / #ko-toner 슬라이드
+   언어와 제품을 바꿔도 기록을 쌓지 않아서, 뒤로 가기는 항상
+   슬라이드 → 제품 선택 → 첫 화면 순서로 움직인다
+   ============================================================ */
+function parse(hash) {
+  const [lang, product] = hash.replace('#', '').toLowerCase().split('-');
+  if (!LANGS[lang]) return { level: 0, lang: null, product: null };
+  if (!PRODUCTS.includes(product)) return { level: 1, lang, product: null };
+  return { level: 2, lang, product };
+}
+function trail() {
+  return (history.state && history.state.trail) || [parse(location.hash).level];
+}
+function urlOf(hash) {
+  return hash ? '#' + hash : location.pathname + location.search;
+}
+function open(hash) {           // 다음 화면으로
+  history.pushState({ trail: trail().concat(parse(hash).level) }, '', urlOf(hash));
+  render();
+}
+function swap(hash) {           // 같은 자리에서 교체
+  const t = trail().slice(0, -1).concat(parse(hash).level);
+  history.replaceState({ trail: t }, '', urlOf(hash));
+  render();
+}
+function backTo(level, hash) {  // 이전 화면으로
+  const t = trail();
+  const at = t.lastIndexOf(level);
+  if (at >= 0 && at < t.length - 1) history.go(at - (t.length - 1));
+  else swap(hash);
 }
 
-function showLang(lang) {
-  const keep = currentIndex;
-  currentLang = lang;
-  document.documentElement.lang = LANGS[lang].htmlLang;
-  home.hidden = true;
-  viewer.hidden = false;
+document.querySelectorAll('.flag-btn').forEach((a) => {
+  a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.lang); });
+});
+document.querySelectorAll('.pick-btn').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    currentIndex = 0;
+    open(currentLang + '-' + a.dataset.product);
+  });
+});
+document.querySelectorAll('.tab').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (b.dataset.product === currentProduct) return;
+    currentIndex = 0;
+    swap(currentLang + '-' + b.dataset.product);
+  });
+});
+document.querySelectorAll('.lang-nav button').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (b.dataset.lang === currentLang) return;
+    swap(b.dataset.lang + (currentProduct ? '-' + currentProduct : ''));
+  });
+});
+document.querySelectorAll('.top-logo').forEach((a) => {
+  a.addEventListener('click', (e) => { e.preventDefault(); backTo(0, ''); });
+});
+$('backBtn').addEventListener('click', () => backTo(1, currentLang));
 
+function render() {
+  const { level, lang, product } = parse(location.hash);
+  currentLang = lang;
+  currentProduct = product;
+  home.hidden = level !== 0;
+  menu.hidden = level !== 1;
+  viewer.hidden = level !== 2;
+  document.documentElement.lang = lang ? LANGS[lang].htmlLang : 'ko';
+  if (!lang) return;
+
+  const L = LANGS[lang];
   document.querySelectorAll('.lang-nav button').forEach((b) => {
     b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false');
   });
 
-  buildSlides(lang);
+  if (level === 1) {
+    $('pickTitle').textContent = L.pick;
+    document.querySelectorAll('.pick-btn').forEach((a) => {
+      const k = a.dataset.product;
+      a.href = '#' + lang + '-' + k;
+      a.querySelector('.pick-name').textContent = TEXT[lang].find((t) => t.cls === k).title
+        .replace('チャーロ', 'チャー\u200bロ'); // 일본어 이름의 줄바꿈 위치
+    });
+    return;
+  }
+
+  document.querySelectorAll('.tab').forEach((b) => {
+    b.textContent = L[b.dataset.product];
+    b.setAttribute('aria-current', b.dataset.product === product ? 'true' : 'false');
+  });
+  const keep = currentIndex;
+  buildSlides(lang, product);
   goTo(keep, false);
   // 레이아웃이 잡힌 뒤 한 번 더 맞춤 (일부 인앱 브라우저 대응)
   requestAnimationFrame(() => goTo(currentIndex, false));
 }
 
-function render() {
-  const lang = location.hash.replace('#', '').toLowerCase();
-  if (LANGS[lang]) showLang(lang);
-  else showHome();
-}
+/* 뒤로 가기: 그사이 언어를 바꿨으면 바꾼 언어로 제품 선택 화면을 보여준다 */
+window.addEventListener('popstate', () => {
+  const before = currentLang;
+  const now = parse(location.hash);
+  if (before && now.lang && now.lang !== before) {
+    swap(before + (now.product ? '-' + now.product : ''));
+  } else {
+    render();
+  }
+});
 
-window.addEventListener('hashchange', render);
 setupHero();
 render();
