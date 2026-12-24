@@ -193,164 +193,119 @@ button { font: inherit; color: inherit; }
   border-radius: 0;
 }
 
-.track {
+/* ---------- 제품 상세 ---------- */
+.viewer { --dark: #2b364c; --main: #5b6f97; --pale: #eef2f8; --hot: #ffb08a; }
+.viewer[data-product="serum"] { --dark: #302a4b; --main: #7e55ab; --pale: #f4effb; }
+#viewer, #viewer .bar { background: var(--dark); }
+
+.detail {
   flex: 1 1 auto;
   min-height: 0;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
+  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  background: var(--green-dark);
+  overscroll-behavior: contain;
+  background: #fff;
+  color: #2b364c;
   outline: none;
 }
-.track::-webkit-scrollbar { display: none; }
+.detail h2, .detail h3, .detail p, .detail ul { margin: 0; padding: 0; list-style: none; }
+.detail h3 { text-wrap: balance; }
+.detail :lang(ja) h3 { word-break: auto-phrase; }
 
-.slide {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 100%;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 12px;
-}
-
-.slide-img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .04);
-}
-
-/* 임시 문구 슬라이드 */
-.card {
-  width: 100%;
-  max-width: 480px;
-  max-height: 100%;
-  overflow-y: auto;
-  border-radius: 18px;
-  padding: 28px 22px;
-  background: var(--light);
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-}
-.card.toner, .card.cream { background: var(--toner); }
-.card.serum { background: var(--serum); }
-
-.card-no {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  color: var(--green-dark);
-  opacity: .6;
-}
-.card h2 {
-  margin: 0;
-  font-size: 23px;
-  line-height: 1.35;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-.card :lang(ko) h2, .card h2 { word-break: keep-all; }
-.card-size {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 16px;
-  font-weight: 600;
-  opacity: .7;
-  white-space: nowrap;
-}
-
-.figure {
-  padding: 14px 0;
-  border-top: 2px solid rgba(4, 56, 47, .15);
-  border-bottom: 2px solid rgba(4, 56, 47, .15);
-}
-.figure-num {
-  display: block;
-  font-size: 44px;
-  line-height: 1.1;
-  font-weight: 800;
-  color: var(--green-dark);
-  letter-spacing: -.01em;
-  white-space: nowrap;
-}
-.figure-label { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; }
-
-.card ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.card li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 16px;
-}
-.card li::before {
+.hero { position: relative; background: var(--dark); }
+.hero-img { display: block; width: 100%; aspect-ratio: 1 / .92; object-fit: cover; object-position: 50% 0; }
+.hero::after {
   content: "";
   position: absolute;
-  left: 2px;
-  top: .62em;
-  width: 7px;
-  height: 7px;
+  inset: 72% 0 0;
+  background: linear-gradient(to bottom, transparent, var(--dark));
+}
+.hero-text { position: relative; z-index: 1; margin-top: -1px; padding: 11px 22px 0; background: var(--dark); color: #fff; }
+.hero-text h2 { font-size: 28px; line-height: 1.24; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; word-break: keep-all; }
+.hero-text span { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; opacity: .85; }
+
+.intro { position: relative; margin-top: -1px; padding: 14px 22px 34px; background: var(--dark); color: #fff; }
+.intro .tag { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--hot); }
+.intro h3 { margin-top: 18px; font-size: 20px; line-height: 1.35; font-weight: 800; }
+.intro p:last-child { margin-top: 8px; font-size: 16px; line-height: 1.65; opacity: .9; }
+
+.figs { padding: 32px 14px 30px; background: var(--pale); text-align: center; }
+.figs h3 { margin: 0 8px 20px; font-size: 19px; line-height: 1.4; font-weight: 800; }
+.figs div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figs p { padding: 0 4px; white-space: pre-line; font-size: 14px; line-height: 1.4; font-weight: 600; }
+.figs p + p { border-left: 1px solid rgba(43, 54, 76, .18); }
+.figs b { display: block; margin-bottom: 4px; font-size: clamp(27px, 8.6vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -.03em; color: var(--main); }
+
+.photos {
+  display: flex;
+  gap: 10px;
+  padding: 28px 22px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 22px;
+  scrollbar-width: none;
+}
+.photos::-webkit-scrollbar { display: none; }
+.photos img { flex: none; height: 250px; width: auto; border-radius: 16px; scroll-snap-align: start; }
+
+.feats { padding: 12px 22px 18px !important; }
+.feats li { padding: 22px 0; }
+.feats li + li { border-top: 1px solid #dfe4ec; }
+.feats h3 { white-space: pre-line; font-size: 19px; line-height: 1.42; font-weight: 800; }
+.feats p { margin-top: 7px; font-size: 16px; line-height: 1.65; color: #4b566b; }
+.ppm {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: #e6f3e2;
+  color: #22652f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.serum-b5 { background: #ece2f7; color: #5f3a8c; }
+
+.badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 30px 14px !important; background: var(--pale); }
+.badges li { white-space: pre-line; text-align: center; font-size: 13px; line-height: 1.4; font-weight: 600; }
+.badges b {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 10px;
   border-radius: 50%;
-  background: var(--green-dark);
-}
-.card p { margin: 0; font-size: 17px; }
-
-.bottom-bar {
-  justify-content: space-between;
-  height: calc(var(--bar-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--main);
+  box-shadow: inset 0 0 0 3px var(--main), inset 0 0 0 4px rgba(255, 255, 255, .7);
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: -.02em;
+  font-weight: 800;
 }
 
-.nav-btn {
-  width: 52px;
-  height: 44px;
+.next {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, .1);
-  border: 0;
-  border-radius: 22px;
+  gap: 16px;
+  padding: 18px 22px calc(18px + env(safe-area-inset-bottom));
+  background: var(--dark);
   color: #fff;
-  cursor: pointer;
+  text-decoration: none;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
 }
-.nav-btn svg { width: 24px; height: 24px; }
-.nav-btn:disabled { opacity: .3; cursor: default; }
-.nav-btn:not(:disabled):active { background: rgba(143, 209, 74, .35); }
-
-.counter {
-  font-size: 16px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .06em;
-}
+.next img { flex: none; width: 48px; height: 84px; object-fit: contain; }
+.next span { flex: 1; min-width: 0; word-break: keep-all; }
+.next svg { flex: none; width: 24px; height: 24px; }
+.next:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 @media (max-width: 359px) {
   .lang-nav button { padding: 0 3px; font-size: 13px; }
-  .figure-num { font-size: 36px; }
-}
-
-@media (min-height: 760px) {
-  .card h2 { font-size: 26px; }
-  .figure-num { font-size: 52px; }
+  .hero-text h2 { font-size: 25px; }
+:root:lang(en) .badges li { font-size: 12px; }
+  .badges { gap: 4px; }
+  .badges b { width: 58px; height: 58px; font-size: 16px; }
 }
 
 /* ---------- 제품 선택 화면 ---------- */
@@ -411,7 +366,7 @@ button { font: inherit; color: inherit; }
 .tab-back { flex: none; width: 44px; display: grid; place-items: center; padding: 0; }
 .tab-back svg { width: 22px; height: 22px; }
 .tab { flex: 1; min-width: 0; padding: 0 4px; font-size: 15px; font-weight: 700; white-space: nowrap; }
-.tabs .tab[aria-current="true"] { background: var(--accent); color: var(--text); }
+.tabs .tab[aria-current="true"] { background: #fff; color: #2b364c; }
 .tabs button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
 
 /* ---------- PC·가로 화면: 가운데에 휴대폰 너비로 표시 ---------- */
