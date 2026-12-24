@@ -6,6 +6,22 @@
    ============================================================ */
 const PHOTOS = { toner: 3, serum: 3, cream: 4 }; // images/제품-번호.jpg 장수
 
+/* 구매 링크: 따옴표 안에 주소를 넣으면 그 제품 화면에 버튼이 나온다. 비어 있으면 숨김 */
+const SHOP = {
+  ko: { label: '네이버에서 구매하기',
+    toner: 'https://smartstore.naver.com/sumuadi/products/12067499909',
+    serum: 'https://smartstore.naver.com/sumuadi/products/13676560230',
+    cream: 'https://smartstore.naver.com/sumuadi/products/12067408919' },
+  en: { label: 'Buy on Amazon US',
+    toner: 'https://www.amazon.com/dp/B0GF24Q2LY',
+    serum: 'https://www.amazon.com/dp/B0HLSBCR2J',
+    cream: 'https://www.amazon.com/dp/B0GF96V5L1' },
+  ja: { label: 'Qoo10で購入する',
+    toner: 'https://www.qoo10.jp/su/1478744576',
+    serum: 'https://www.qoo10.jp/su/1478744586',
+    cream: 'https://www.qoo10.jp/su/1478744580' }
+};
+
 const DATA = {
   ko: {
     badges: [['0.00', '민감성 피부\n저자극 테스트'], ['無', '무향료\n무색소'], ['2in1', '미백·주름개선\n이중기능성'], ['20', '20가지\n주의성분\n무첨가']],

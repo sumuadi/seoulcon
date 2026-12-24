@@ -185,6 +185,12 @@ function render() {
   const ratio = same ? detail.scrollTop / Math.max(1, detail.scrollHeight - detail.clientHeight) : 0;
   viewer.dataset.product = product;
   buildDetail(lang, product);
+  const shop = SHOP[lang];
+  $('buy').hidden = !(shop && shop[product]);
+  if (shop && shop[product]) {
+    $('buyLink').href = shop[product];
+    $('buyLabel').textContent = shop.label;
+  }
   detail.scrollTop = ratio * (detail.scrollHeight - detail.clientHeight);
 }
 

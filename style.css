@@ -308,6 +308,31 @@ button { font: inherit; color: inherit; }
   .badges b { width: 58px; height: 58px; font-size: 16px; }
 }
 
+/* ---------- 구매 버튼 (하단 고정) ---------- */
+.buy {
+  flex: none;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -4px 18px rgba(20, 24, 40, .14);
+  position: relative;
+}
+.buy a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--main);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.buy a:active { background: var(--dark); }
+.buy a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.buy svg { width: 20px; height: 20px; }
+
 /* ---------- 제품 선택 화면 ---------- */
 .pick {
   flex: 1 1 auto;
