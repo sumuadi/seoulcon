@@ -17,9 +17,9 @@ const SHOP = {
     serum: 'https://www.amazon.com/dp/B0HLSBCR2J',
     cream: 'https://www.amazon.com/dp/B0GF96V5L1' },
   ja: { label: 'Qoo10で購入する',
-    toner: 'https://www.qoo10.jp/su/1478744576',
-    serum: 'https://www.qoo10.jp/su/1478744586',
-    cream: 'https://www.qoo10.jp/su/1478744580' }
+    toner: 'https://www.qoo10.jp/g/1187654580/',
+    serum: 'https://www.qoo10.jp/g/1211968720/',
+    cream: 'https://www.qoo10.jp/g/1187654849/' }
 };
 
 const DATA = {
