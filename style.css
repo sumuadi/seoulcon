@@ -352,3 +352,15 @@ button { font: inherit; color: inherit; }
   .card h2 { font-size: 26px; }
   .figure-num { font-size: 52px; }
 }
+
+/* ---------- PC·가로 화면: 가운데에 휴대폰 너비로 표시 ---------- */
+@media (min-width: 600px) and (min-aspect-ratio: 4/5) {
+  .home,
+  .viewer {
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 480px;
+    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+  }
+}
