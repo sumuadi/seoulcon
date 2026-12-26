@@ -226,6 +226,7 @@ button { font: inherit; color: inherit; }
 
 .intro { position: relative; margin-top: -1px; padding: 14px 22px 34px; background: var(--dark); color: #fff; }
 :lang(ja) .intro .tag, :lang(ja) .intro h3 { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(zh) .intro .tag { word-break: keep-all; overflow-wrap: anywhere; }
 .intro .tag { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--hot); }
 .intro h3 { margin-top: 18px; font-size: 20px; line-height: 1.35; font-weight: 800; }
 .intro p:last-child { margin-top: 8px; font-size: 16px; line-height: 1.65; opacity: .9; }
