@@ -72,7 +72,7 @@ function buildDetail(lang, k) {
   detail.innerHTML =
     '<section class="hero">' + img('hero', 'hero-img') + '</section>' +
       '<div class="hero-text"><h2>' + breakable(d.name) + '</h2><span>' + esc(d.size) + '</span></div>' +
-    '<section class="intro"><p class="tag">' + esc(d.tag) + '</p><h3>' + esc(d.line) + '</h3><p>' + esc(d.lead) + '</p></section>' +
+    '<section class="intro"><p class="tag">' + esc(d.tag) + '</p><h3>' + breakable(d.line) + '</h3><p>' + esc(d.lead) + '</p></section>' +
     '<section class="figs">' + (d.clinical ? '<h3>' + esc(d.clinical) + '</h3>' : '') +
       '<div>' + d.figs.map((f) => '<p><b>' + esc(f[0]) + '</b>' + esc(f[1]) + '</p>').join('') + '</div></section>' +
     '<div class="photos">' + photos + '</div>' +
